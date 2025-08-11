@@ -21,8 +21,27 @@ app.config.suppress_callback_exceptions = True
 
 # Load data from csv
 def load_data():
-    # To do: Completar la función 
-    
+    # To do: Completar la función
+    df = pd.read_csv(
+        "datos_energia.csv",
+        parse_dates=["time"],
+        dayfirst=False,
+    )
+
+    # Elimina filas con fecha inválida, por si acaso
+    df = df.dropna(subset=["time"])
+
+    # Índice por fecha y ordenar
+    df = df.set_index("time").sort_index()
+
+    # Si el índice tuviera zona horaria, lo normalizamos a naive
+    try:
+        if getattr(df.index, "tz", None) is not None:
+            df.index = df.index.tz_convert(None)
+    except Exception:
+        pass
+
+    return df
 
 # Cargar datos
 data = load_data()
@@ -240,4 +259,4 @@ def update_output_div(date, hour, proy):
 
 # Run the server
 if __name__ == "__main__":
-    app.run_server(debug=True)
+    app.run(debug=True)
