@@ -6,7 +6,10 @@ import plotly.graph_objs as go
 import numpy as np
 import pandas as pd
 import datetime as dt
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 
 
 app = dash.Dash(
@@ -23,7 +26,7 @@ app.config.suppress_callback_exceptions = True
 def load_data():
     # To do: Completar la función
     df = pd.read_csv(
-        "datos_energia.csv",
+        os.getenv("pathData"),
         parse_dates=["time"],
         dayfirst=False,
     )
